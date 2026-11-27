@@ -1,32 +1,144 @@
-html,body{
-    margin: 0px;
-    background-color: #2f4f30;
-    color: white;
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,700&display=swap');
+
+:root {
+    --felt: #1b5e3a;
+    --felt-dark: #0d3b24;
+    --ink: #0b0b0b;
+    --ruby: #a31621;
+    --gold: #d4af37;
+    --cream: #f5f0e1;
 }
 
-.cabecera{
-    text-align: center;
-    color: antiquewhite;
-    background-color: black;
-    padding: 15px;
-    font-size: 25px;
-    font-weight: bold;
-    font-family: Arial, Helvetica, sans-serif;
+html,
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(ellipse at center, #237a4b 0%, var(--felt) 45%, var(--felt-dark) 100%);
+    background-attachment: fixed;
+    color: var(--cream);
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Cabecera */
+.cabecera {
+    background: linear-gradient(180deg, #171717, var(--ink));
+    color: var(--gold);
+    font-family: 'Playfair Display', Georgia, serif;
     font-style: italic;
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 1rem;
+    border-bottom: 2px solid var(--gold);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
 }
 
-.carta{
+/* Botones */
+#botonera .btn {
+    min-width: 170px;
+    padding: 0.6rem 1.2rem;
+    border-radius: 999px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    border: 1px solid rgba(212, 175, 55, 0.6);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+    transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#boton-nuevo {
+    background: var(--ink);
+    color: var(--gold);
+}
+
+#boton-pedir {
+    background: #2e8b57;
+    color: var(--cream);
+}
+
+#boton-quedarse {
+    background: var(--ruby);
+    color: var(--cream);
+}
+
+#botonera .btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+}
+
+#boton-nuevo:hover:not(:disabled) {
+    background: #242424;
+    color: var(--gold);
+}
+
+#boton-pedir:hover:not(:disabled) {
+    background: #37a169;
+    color: var(--cream);
+}
+
+#boton-quedarse:hover:not(:disabled) {
+    background: #c21d2a;
+    color: var(--cream);
+}
+
+#botonera .btn:disabled {
+    opacity: 0.4;
+    box-shadow: none;
+}
+
+/* Títulos de jugadores y puntajes */
+#seccion-jugadores h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.3rem;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+}
+
+#seccion-jugadores h3 small {
+    display: inline-block;
+    min-width: 2.2em;
+    padding: 0.1em 0.6em;
+    border-radius: 999px;
+    background: var(--cream);
+    color: var(--ink);
+    border: 2px solid var(--gold);
+    font-size: 0.85em;
+    font-weight: 700;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+/* Mesa de cada jugador */
+#row-jugadores .col,
+#seccion-jugadores .row > .col {
+    padding: 0.5rem;
+}
+
+.jugador-cartas {
+    height: 220px;
+    border-radius: 16px;
+    background: rgba(0, 0, 0, 0.14);
+    border: 1px dashed rgba(212, 175, 55, 0.35);
+    box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.25);
+}
+
+/* Cartas */
+.carta {
     position: relative;
     width: 100px;
     left: 100px;
     margin-left: -75px;
+    border-radius: 8px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.55);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.jugador-cartas{
-    height: 220px;
+.carta:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 14px 24px rgba(0, 0, 0, 0.6);
 }
 
-#boton-nuevo:hover,#boton-quedarse:hover,#boton-pedir:hover{
-    background-color:darkred;
-    color: antiquewhite;
+/* Sección de la computadora */
+#cartas-computadora {
+    border-color: rgba(163, 22, 33, 0.5);
 }
